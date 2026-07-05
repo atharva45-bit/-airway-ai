@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airway AI | Neighbourhood Pollution Intelligence Platform</title>
+  
+  <!-- Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <i data-lucide="wind" class="logo-icon"></i>
+        <span>Airway <span class="accent-text">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+        <li><a href="#map-section" class="nav-link">Map</a></li>
+        <li><a href="#insights-section" class="nav-link">Insights</a></li>
+        <li><a href="#alerts-section" class="nav-link">Alerts</a></li>
+        <li><a href="#about-section" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions" id="nav-auth-container">
+        <a href="#" class="btn-link" id="nav-btn-signin">Sign In</a>
+        <a href="#map-section" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="mobile-menu-toggle" id="menu-toggle">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobile-nav">
+    <ul>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#map-section">Map</a></li>
+      <li><a href="#insights-section">Insights</a></li>
+      <li><a href="#alerts-section">Alerts</a></li>
+      <li><a href="#about-section">About</a></li>
+      <li><hr></li>
+      <li><a href="#" class="btn-link" id="mobile-btn-signin">Sign In</a></li>
+      <li><a href="#map-section" class="btn btn-primary" style="margin-top: 10px; display: inline-block; width: 100%; text-align: center;">Get Started</a></li>
+    </ul>
+  </div>
+
+  <!-- Landing Hero & Map Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title animate-fade-up">Know the Air<br>Before You Breathe.</h1>
+        <p class="hero-subtitle animate-fade-up">AI-powered neighbourhood pollution insights with real-time environmental intelligence, citizen-sourced forensics, and smart predictive alerting.</p>
+        <div class="hero-ctas animate-fade-up">
+          <a href="#map-section" class="btn btn-primary btn-lg">Explore Your Area</a>
+          <a href="#dashboard" class="btn btn-secondary btn-lg">View Live Air Quality</a>
+        </div>
+      </div>
+      
+      <!-- Floating Summary Stat Cards -->
+      <div class="floating-stats-container">
+        <div class="floating-stat-card card animate-float-slow" style="top: 15%; left: -5%;">
+          <div class="stat-icon-wrapper good">
+            <i data-lucide="smile"></i>
+          </div>
+          <div>
+            <p class="stat-label">Thane Avg AQI</p>
+            <p class="stat-val">34 <span class="status-badge good">Good</span></p>
+          </div>
+        </div>
+        
+        <div class="floating-stat-card card animate-float-medium" style="bottom: 25%; left: -8%;">
+          <div class="stat-icon-wrapper warning">
+            <i data-lucide="alert-triangle"></i>
+          </div>
+          <div>
+            <p class="stat-label">Industrial Zone Hotspots</p>
+            <p class="stat-val">2 Detected</p>
+          </div>
+        </div>
+
+        <div class="floating-stat-card card animate-float-fast" style="top: 40%; right: -5%;">
+          <div class="stat-icon-wrapper active-cannons">
+            <i data-lucide="droplet"></i>
+          </div>
+          <div>
+            <p class="stat-label">Mitigation Active</p>
+            <p class="stat-val">1 Cannon Dispatched</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Map Section -->
+  <section class="map-section-wrapper" id="map-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Live Map</span>
+        <h2 class="section-title">Neighbourhood Pollution Intelligence Map</h2>
+        <p class="section-description">Combine citizen reports, IoT sensors, and satellite layers in real time to locate emissions, predict future spikes, and dispatch mitigation crews.</p>
+      </div>
+
+      <!-- Map Interface Box -->
+      <div class="map-interface-container card">
+        <!-- Floating Control Panel (Left Side of Map) -->
+        <div class="map-controls-panel glass-panel">
+          <div class="search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="map-search" placeholder="Search neighborhood...">
+            <button id="search-btn" class="btn btn-sm btn-primary">Find</button>
+          </div>
+          <!-- Collapsible toggle button visible only on mobile -->
+          <button class="mobile-controls-toggle" id="mobile-controls-toggle-btn">
+            <span>Configure Layers & Legend</span>
+            <i data-lucide="chevron-down" id="mobile-controls-toggle-icon"></i>
+          </button>
+          
+          <div class="mobile-collapsible-wrapper" id="mobile-controls-collapsible">
+            <div class="layer-control-group">
+              <h4 class="control-title">Overlay Layers</h4>
+              <label class="switch-container">
+                <input type="checkbox" id="toggle-satellite" checked>
+                <span class="slider"></span>
+                <span class="label-text"><i data-lucide="globe"></i> Satellite Heatmap</span>
+              </label>
+              <label class="switch-container">
+                <input type="checkbox" id="toggle-sensors" checked>
+                <span class="slider"></span>
+                <span class="label-text"><i data-lucide="cpu"></i> IoT Sensors</span>
+              </label>
+              <label class="switch-container">
+                <input type="checkbox" id="toggle-reports" checked>
+                <span class="slider"></span>
+                <span class="label-text"><i data-lucide="camera"></i> Citizen Reports</span>
+              </label>
+              <label class="switch-container">
+                <input type="checkbox" id="toggle-hotspots" checked>
+                <span class="slider"></span>
+                <span class="label-text"><i data-lucide="flame" class="danger-icon"></i> Hidden Hotspots</span>
+              </label>
+              <label class="switch-container">
+                <input type="checkbox" id="toggle-predictions">
+                <span class="slider"></span>
+                <span class="label-text"><i data-lucide="trending-up" class="accent-icon"></i> 24h Prediction Plume</span>
+              </label>
+              <label class="switch-container">
+                <input type="checkbox" id="toggle-wind" checked>
+                <span class="slider"></span>
+                <span class="label-text"><i data-lucide="navigation"></i> Wind Vectors</span>
+              </label>
+            </div>
+
+            <div class="legend-panel">
+              <h4 class="control-title">AQI Index Colors</h4>
+              <div class="legend-colors">
+                <div class="legend-item"><span class="color-box good"></span><span>Good (0-50)</span></div>
+                <div class="legend-item"><span class="color-box moderate"></span><span>Moderate (51-100)</span></div>
+                <div class="legend-item"><span class="color-box unhealthy"></span><span>Unhealthy (101-200)</span></div>
+                <div class="legend-item"><span class="color-box hazardous"></span><span>Hazardous (201+)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Map Container -->
+        <div class="map-view-wrapper">
+          <div id="pollution-map"></div>
+          
+          <!-- Timeline Slider (Overlay bottom of map) -->
+          <div class="map-timeline-overlay glass-panel">
+            <button id="play-timeline-btn" class="timeline-btn"><i data-lucide="play"></i></button>
+            <div class="timeline-slider-wrapper">
+              <input type="range" id="timeline-slider" min="0" max="6" value="0" step="1">
+              <div class="timeline-labels">
+                <span class="active">08:00 AM (Live)</span>
+                <span>12:00 PM</span>
+                <span>04:00 PM</span>
+                <span>08:00 PM</span>
+                <span>12:00 AM</span>
+                <span>04:00 AM</span>
+                <span>08:00 AM (Next Day)</span>
+              </div>
+            </div>
+            <div class="timeline-time-display" id="time-display">08:00 AM (Live)</div>
+          </div>
+
+          <!-- Floating FAB for geolocation -->
+          <button class="fab-location" id="fab-location" title="Center to My Location">
+            <i data-lucide="locate"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Overview Section -->
+  <section class="dashboard-section" id="dashboard">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Live Analytics</span>
+        <h2 class="section-title">Hyperlocal Environmental Dashboard</h2>
+        <p class="section-description">Detailed telemetry from your selected sensor node, showing live gases, particulates, and micro-climate metrics.</p>
+      </div>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Dashboard Card: AQI -->
+        <div class="dashboard-card card" id="card-aqi">
+          <div class="card-header">
+            <div class="card-icon-container"><i data-lucide="activity"></i></div>
+            <span class="trend-badge green" id="trend-aqi"><i data-lucide="arrow-down"></i> 12% vs last hr</span>
+          </div>
+          <div class="card-content">
+            <h4 class="card-label">Current AQI</h4>
+            <h3 class="card-val" id="val-aqi">42</h3>
+            <p class="card-subval text-green" id="lbl-aqi">Good (Healthy air quality)</p>
+          </div>
+          <div class="card-sparkline">
+            <canvas id="sparkline-aqi" width="200" height="45"></canvas>
+          </div>
+        </div>
+
+        <!-- Dashboard Card: PM2.5 -->
+        <div class="dashboard-card card" id="card-pm25">
+          <div class="card-header">
+            <div class="card-icon-container"><i data-lucide="layers"></i></div>
+            <span class="trend-badge red" id="trend-pm25"><i data-lucide="arrow-up"></i> 8% vs last hr</span>
+          </div>
+          <div class="card-content">
+            <h4 class="card-label">PM2.5 Concentration</h4>
+            <h3 class="card-val" id="val-pm25">10.2 <span class="unit">µg/m³</span></h3>
+            <p class="card-subval text-green" id="lbl-pm25">Within WHO safe limits</p>
+          </div>
+          <div class="card-sparkline">
+            <canvas id="sparkline-pm25" width="200" height="45"></canvas>
+          </div>
+        </div>
+
+        <!-- Dashboard Card: PM10 -->
+        <div class="dashboard-card card" id="card-pm10">
+          <div class="card-header">
+            <div class="card-icon-container"><i data-lucide="grid"></i></div>
+            <span class="trend-badge green" id="trend-pm10"><i data-lucide="arrow-down"></i> 3% vs last hr</span>
+          </div>
+          <div class="card-content">
+            <h4 class="card-label">PM10 Concentration</h4>
+            <h3 class="card-val" id="val-pm10">21.5 <span class="unit">µg/m³</span></h3>
+            <p class="card-subval text-green" id="lbl-pm10">Within standard limits</p>
+          </div>
+          <div class="card-sparkline">
+            <canvas id="sparkline-pm10" width="200" height="45"></canvas>
+          </div>
+        </div>
+
+        <!-- Dashboard Card: CO2 -->
+        <div class="dashboard-card card" id="card-co2">
+          <div class="card-header">
+            <div class="card-icon-container"><i data-lucide="gauge"></i></div>
+            <span class="trend-badge gray" id="trend-co2">0% change</span>
+          </div>
+          <div class="card-content">
+            <h4 class="card-label">CO₂ Level</h4>
+            <h3 class="card-val" id="val-co2">412 <span class="unit">ppm</span></h3>
+            <p class="card-subval text-gray" id="lbl-co2">Typical outdoor background</p>
+          </div>
+          <div class="card-sparkline">
+            <canvas id="sparkline-co2" width="200" height="45"></canvas>
+          </div>
+        </div>
+
+        <!-- Dashboard Card: Temperature -->
+        <div class="dashboard-card card small-stats-card">
+          <div class="card-content-compact">
+            <div class="compact-icon"><i data-lucide="thermometer"></i></div>
+            <div>
+              <h4 class="card-label">Temperature</h4>
+              <h3 class="card-val-sm" id="val-temp">24.5 °C</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Card: Humidity -->
+        <div class="dashboard-card card small-stats-card">
+          <div class="card-content-compact">
+            <div class="compact-icon"><i data-lucide="droplet"></i></div>
+            <div>
+              <h4 class="card-label">Humidity</h4>
+              <h3 class="card-val-sm" id="val-humidity">62%</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Card: Wind Speed -->
+        <div class="dashboard-card card small-stats-card">
+          <div class="card-content-compact">
+            <div class="compact-icon"><i data-lucide="wind"></i></div>
+            <div>
+              <h4 class="card-label">Wind Speed</h4>
+              <h3 class="card-val-sm" id="val-wind">12.4 km/h <span class="wind-dir" id="val-wind-dir">NE</span></h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split Panel: AI Hotspot Alert Center & Citizen Reporting -->
+  <section class="intelligence-section" id="insights-section">
+    <div class="section-container">
+      <div class="intelligence-grid">
+        
+        <!-- Column 1: AI Hotspot Detection & Municipal Action -->
+        <div class="intelligence-col">
+          <div class="col-header">
+            <i data-lucide="shield-alert" class="header-icon danger"></i>
+            <h3>Municipal Action & Hotspot Alert Center</h3>
+          </div>
+          <p class="panel-desc">Platform correlates citizen complaints and high PM2.5 satellite grids to detect illegal waste burning or heavy industrial dust emissions. Dispatch crews instantly.</p>
+          
+          <div class="alert-list-container" id="hotspot-alerts-list">
+            <!-- Dynamic alerts go here -->
+            <div class="skeleton-loader">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line short"></div>
+            </div>
+          </div>
+
+          <div class="action-logs-panel card">
+            <div class="panel-subheader">
+              <i data-lucide="clipboard-list"></i>
+              <span>Active Mitigation Dispatch Log</span>
+            </div>
+            <div class="logs-feed" id="dispatch-logs">
+              <div class="log-item empty">No active dispatches. Select a hotspot above to coordinate cleanups.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Citizen Report Portal -->
+        <div class="intelligence-col">
+          <div class="col-header">
+            <i data-lucide="camera" class="header-icon primary"></i>
+            <h3>Citizen Smokes/Dust Report Portal</h3>
+          </div>
+          <p class="panel-desc">Spotted construction dust, burning garbage, or vehicle exhaust? Pin the location on the map, describe the hazard, and upload photo forensics to alert municipal teams.</p>
+          
+          <div class="report-form-container card">
+            <form id="citizen-report-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="report-lat">Latitude</label>
+                  <input type="text" id="report-lat" placeholder="Click map to pick location" readonly required>
+                </div>
+                <div class="form-group">
+                  <label for="report-lng">Longitude</label>
+                  <input type="text" id="report-lng" placeholder="Click map to pick location" readonly required>
+                </div>
+              </div>
+              <p class="form-tip"><i data-lucide="info"></i> Click anywhere on the map above to automatically populate these coordinates.</p>
+              
+              <div class="form-group">
+                <label for="report-hazard">Hazard Type</label>
+                <select id="report-hazard" required>
+                  <option value="" disabled selected>Select emission type...</option>
+                  <option value="smoke">Industrial Smoke / Chimney Plumes</option>
+                  <option value="dust">Construction Dust / Debris Spillage</option>
+                  <option value="burning">Open Waste Burning / Garbage Fire</option>
+                  <option value="exhaust">Severe Traffic Exhaust / Haze</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="report-severity">Severity Level</label>
+                <div class="severity-selector">
+                  <label class="sev-btn yellow"><input type="radio" name="severity" value="Moderate" checked><span>Moderate</span></label>
+                  <label class="sev-btn orange"><input type="radio" name="severity" value="Severe"><span>Severe</span></label>
+                  <label class="sev-btn red"><input type="radio" name="severity" value="Critical"><span>Critical</span></label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="report-description">Forensics Description</label>
+                <textarea id="report-description" rows="3" placeholder="Provide details (e.g., Factory exhaust blowing dark smoke, construction dust blowing across sidewalks without water sprays)..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Photo Evidence</label>
+                <div class="photo-uploader-container">
+                  <div class="preset-photos-grid">
+                    <label class="preset-photo-option">
+                      <input type="radio" name="report-photo" value="assets/images/report_smoke_1.png" checked>
+                      <img src="assets/images/report_smoke_1.png" alt="Smoke Preset">
+                      <span class="photo-label">Smoke Sample</span>
+                    </label>
+                    <label class="preset-photo-option">
+                      <input type="radio" name="report-photo" value="assets/images/report_dust_1.png">
+                      <img src="assets/images/report_dust_1.png" alt="Dust Preset">
+                      <span class="photo-label">Dust Sample</span>
+                    </label>
+                    <label class="preset-photo-option">
+                      <input type="radio" name="report-photo" value="assets/images/report_haze_1.png">
+                      <img src="assets/images/report_haze_1.png" alt="Haze Preset">
+                      <span class="photo-label">Haze Sample</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full"><i data-lucide="upload-cloud"></i> File Environmental Incident Report</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Part 2: AI Insights & Weekly/Predictive Trends -->
+  <section class="charts-insights-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Predictive Engine</span>
+        <h2 class="section-title">24h Forecasts & AI Environmental Summaries</h2>
+        <p class="section-description">Review automated predictive spikes and health advisories computed by Airway AI neural models.</p>
+      </div>
+
+      <div class="insights-trends-grid">
+        <!-- AI Insights List (Left) -->
+        <div class="insights-container">
+          <!-- Card 1: Forecast Summary -->
+          <div class="insight-card card">
+            <div class="insight-header">
+              <div class="insight-icon-container forecast"><i data-lucide="trending-up"></i></div>
+              <h4>24-Hour Pollution Forecast</h4>
+            </div>
+            <div class="insight-body">
+              <p>Particulate levels are predicted to spike tomorrow between **2:00 PM – 5:00 PM** in Sector 4 (Kalyan Industrial Border) due to expected wind stagnation (under 4 km/h) and peak freight vehicle movements.</p>
+            </div>
+            <div class="insight-footer">
+              <span class="insight-alert-tag warning"><i data-lucide="alert-circle"></i> Spike Forecasted</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Health Risks -->
+          <div class="insight-card card">
+            <div class="insight-header">
+              <div class="insight-icon-container health"><i data-lucide="heart-pulse"></i></div>
+              <h4>Hyperlocal Health Risk Analysis</h4>
+            </div>
+            <div class="insight-body">
+              <p>Sensors are registering elevated PM2.5 in Sector 2 (Majiwada Residential). High risk for residents with asthma or chronic bronchitis. Keep windows closed and avoid heavy cardiovascular workouts outdoors.</p>
+            </div>
+            <div class="insight-footer">
+              <span class="insight-alert-tag risk"><i data-lucide="user-x"></i> Sensitive Groups Alert</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Best Time for Activities -->
+          <div class="insight-card card">
+            <div class="insight-header">
+              <div class="insight-icon-container activities"><i data-lucide="calendar"></i></div>
+              <h4>Optimal Outdoor Timeframe</h4>
+            </div>
+            <div class="insight-body">
+              <p>Best air quality for outdoor jogs, children playing, or elderly activities is between **06:00 AM – 10:00 AM** tomorrow. Strong offshore winds will blow urban particulates away.</p>
+            </div>
+            <div class="insight-footer">
+              <span class="insight-alert-tag success"><i data-lucide="check-circle2"></i> Safe Window</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Recommended Safe Route -->
+          <div class="insight-card card">
+            <div class="insight-header">
+              <div class="insight-icon-container route"><i data-lucide="milestone"></i></div>
+              <h4>AI-Suggested Low-Pollution Route</h4>
+            </div>
+            <div class="insight-body">
+              <p>Commuting from Sector 2 to Sector 1? Bypass **Ghodbunder Road Highway** (PM2.5 is 85 µg/m³ due to traffic exhaust). Instead, take the **Pokhran Road Green Corridor** (PM2.5 is 12 µg/m³, buffered by tree canopies).</p>
+            </div>
+            <div class="insight-footer">
+              <span class="insight-alert-tag info"><i data-lucide="map-pin"></i> Save Route</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trend Charts (Right) -->
+        <div class="charts-container card">
+          <div class="charts-header">
+            <h4>Pollution Trend Visualizations</h4>
+            <div class="chart-tab-toggles">
+              <button class="chart-toggle-btn active" id="btn-chart-24h">24h Predicted Spike</button>
+              <button class="chart-toggle-btn" id="btn-chart-weekly">Weekly Pollution Level</button>
+            </div>
+          </div>
+          
+          <div class="chart-body">
+            <div class="chart-wrapper">
+              <canvas id="pollution-trend-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-footer-metrics">
+            <div class="metric-mini">
+              <span class="metric-label">24h PM2.5 Peak</span>
+              <span class="metric-val text-orange">32.4 µg/m³ <span class="time">(03:00 PM)</span></span>
+            </div>
+            <div class="metric-separator"></div>
+            <div class="metric-mini">
+              <span class="metric-label">Weekly Average AQI</span>
+              <span class="metric-val text-green">48 (Good)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Reports Feed & Platform Alerts -->
+  <section class="feed-alerts-section" id="alerts-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Community Feed</span>
+        <h2 class="section-title">Verified Citizen Pollution Log</h2>
+        <p class="section-description">Real-time uploads of local smog, smoke, or dust incidents verified by our crowd-sourced mapping network.</p>
+      </div>
+
+      <div class="reports-feed-grid" id="citizen-reports-feed">
+        <!-- Citizen report feed items populated dynamically -->
+        <div class="skeleton-loader">
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outlined Features Section -->
+  <section class="features-section" id="about-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Platform Pillars</span>
+        <h2 class="section-title">Environmental Intelligence Framework</h2>
+        <p class="section-description">How Airway AI utilizes machine learning and crowd forensics to secure breathable neighborhoods.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card card">
+          <div class="feature-icon"><i data-lucide="cpu"></i></div>
+          <h3>AI Pollution Prediction</h3>
+          <p>Utilizes deep neural models incorporating localized traffic data, factories emissions, and weather models to predict local PM2.5 concentrations 24 hours in advance.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card card">
+          <div class="feature-icon"><i data-lucide="radio"></i></div>
+          <h3>Live AQI Monitoring</h3>
+          <p>Collects and aggregates real-time telemetry of PM2.5, PM10, CO₂, temperature, and humidity from our distributed low-cost IoT sensor network.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card card">
+          <div class="feature-icon"><i data-lucide="map"></i></div>
+          <h3>Hyperlocal Mapping</h3>
+          <p>Offers sub-kilometer spatial resolution, visualizing localized smoke plumes and particulate anomalies instead of generalized citywide forecasts.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card card">
+          <div class="feature-icon"><i data-lucide="heart"></i></div>
+          <h3>Health Recommendations</h3>
+          <p>Generates real-time, personalized exposure summaries for pulmonary-sensitive individuals, joggers, school districts, and municipal clean-air paths.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card card">
+          <div class="feature-icon"><i data-lucide="bell"></i></div>
+          <h3>Smart Notifications</h3>
+          <p>Automatically triggers instant alerts for municipal enforcement or citizen networks when neighborhood pollution thresholds are exceeded.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card card">
+          <div class="feature-icon"><i data-lucide="bar-chart-2"></i></div>
+          <h3>Environmental Analytics</h3>
+          <p>Supplies urban planners and health researchers with long-term air quality trends, source attribution analysis, and emission suppression dashboards.</p>
+        </div>
+      </div>
+      
+      <!-- Support Contact Box -->
+      <div class="card" style="margin-top: 40px; padding: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; border-left: 4px solid var(--primary);">
+        <div>
+          <h4 style="font-family: 'Outfit'; font-size: 1.15rem; color: var(--text-main); margin-bottom: 4px;">Have questions or queries about the Airway AI platform?</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Get in touch with our Thane support and engineering team.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+          <a href="mailto:supportairwaysai.thane@gmail.com" class="btn btn-secondary" style="display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="mail"></i> Email Support
+          </a>
+          <span style="font-family: 'Outfit'; font-weight: 600; font-size: 1rem; color: var(--primary);">supportairwaysai.thane@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="section-container footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <i data-lucide="wind" class="logo-icon"></i>
+          <span>Airway <span class="accent-text">AI</span></span>
+        </a>
+        <p class="footer-desc">Empowering communities and municipalities with hyperlocal, actionable air quality data and AI-driven mitigation capabilities.</p>
+        <div class="social-links">
+          <a href="#"><i data-lucide="twitter"></i></a>
+          <a href="#"><i data-lucide="github"></i></a>
+          <a href="#"><i data-lucide="linkedin"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-nav-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#map-section">Map View</a></li>
+          <li><a href="#insights-section">AI Insights</a></li>
+          <li><a href="#alerts-section">Community Feed</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Developer API</a></li>
+          <li><a href="#">Sensor Integration</a></li>
+          <li><a href="#">Health Guidelines</a></li>
+          <li><a href="#">Whitepaper</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h4>Contact & Legal</h4>
+        <ul>
+          <li>Queries: <a href="mailto:supportairwaysai.thane@gmail.com" style="color: var(--primary); font-weight: 600; text-transform: none;">supportairwaysai.thane@gmail.com</a></li>
+          <li><a href="#">Municipal Partnerships</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="section-container">
+        <p>&copy; 2026 Airway AI Inc. All rights reserved. Designed for clean, breathable futures.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="modal-card card auth-modal-card">
+      <button class="modal-close-btn" id="auth-modal-close"><i data-lucide="x"></i></button>
+      <div class="auth-header">
+        <i data-lucide="shield-check" class="auth-icon"></i>
+        <h3>Join Airway AI</h3>
+        <p>Sign in to submit reports, verify pollution sources, and access municipal logs.</p>
+      </div>
+      <div id="auth-warning-alert" class="hidden" style="background-color: var(--danger-light); color: var(--danger); padding: 10px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 500; margin-bottom: 16px; border-left: 3px solid var(--danger);"></div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-google">Google Auth</button>
+        <button class="auth-tab" id="tab-phone">Phone / Email OTP</button>
+      </div>
+
+      <!-- Google Pane -->
+      <div class="auth-pane" id="pane-google">
+        <button class="btn btn-google" id="btn-google-signin">
+          <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+          </svg>
+          Continue with Google
+        </button>
+        <p class="auth-terms">By signing in, you agree to Thane Municipality data sharing guidelines.</p>
+      </div>
+
+      <!-- Phone/Email OTP Pane -->
+      <div class="auth-pane hidden" id="pane-phone">
+        <!-- Step 1: Input Identifier -->
+        <div id="auth-otp-step-1">
+          <div class="form-group">
+            <label for="auth-identifier">Email or Phone Number</label>
+            <input type="text" id="auth-identifier" placeholder="e.g. +91 98765 43210 or resident@thane.in">
+          </div>
+          <button class="btn btn-primary" style="width: 100%; justify-content: center;" id="btn-send-otp">
+            <i data-lucide="key"></i> Send OTP Code
+          </button>
+        </div>
+
+        <!-- Step 2: Input OTP -->
+        <div id="auth-otp-step-2" class="hidden">
+          <div class="form-group">
+            <label for="auth-otp-code">Enter 6-Digit OTP Code</label>
+            <input type="text" id="auth-otp-code" placeholder="e.g. 482910" maxlength="6" style="text-align: center; letter-spacing: 8px; font-size: 1.25rem; font-weight: 700; font-family: monospace;">
+            <p class="form-tip" id="otp-timer-lbl" style="margin-top: 4px;"><i data-lucide="clock"></i> Code expires in <span id="otp-countdown">59</span>s</p>
+          </div>
+          <button class="btn btn-primary" style="width: 100%; justify-content: center;" id="btn-verify-otp">
+            Verify & Log In
+          </button>
+          <button class="btn btn-link" style="margin-top: 8px; font-size: 0.8rem; width: 100%; text-align: center;" id="btn-resend-otp" disabled>Resend Code</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
